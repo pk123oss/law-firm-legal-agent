@@ -1,0 +1,23 @@
+# Python & Backend
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+backend/chroma_db/
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Large Model Weights & GGUF Binaries (stored locally / on server)
+models/
+*.gguf
+*.safetensors
+*.bin
+*.tar.gz
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
