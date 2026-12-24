@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<04:29,  1.25it/s]Loading weights:   1%|▏         | 5/339 [00:00<00:47,  7.04it/s]Loading weights:   5%|▍         | 16/339 [00:01<00:13, 23.24it/s]Loading weights:   6%|▌         | 21/339 [00:01<00:11, 27.24it/s]Loading weights:   9%|▊         | 29/339 [00:01<00:08, 35.08it/s]Loading weights:  12%|█▏        | 40/339 [00:01<00:06, 46.23it/s]Loading weights:  14%|█▎        | 46/339 [00:01<00:06, 46.06it/s]Loading weights:  16%|█▌        | 53/339 [00:01<00:05, 48.48it/s]Loading weights:  19%|█▊        | 63/339 [00:01<00:05, 48.15it/s]Loading weights:  21%|██        | 70/339 [00:02<00:06, 39.81it/s]Loading weights:  26%|██▋       | 89/339 [00:02<00:04, 56.77it/s]Loading weights:  30%|██▉       | 101/339 [00:02<00:03, 63.79it/s]Loading weights:  33%|███▎      | 112/339 [00:02<00:03, 66.94it/s]Loading weights:  35%|███▌      | 120/339 [00:02<00:03, 64.41it/s]Loading weights:  37%|███▋      | 127/339 [00:02<00:03, 56.88it/s]Loading weights:  40%|████      | 137/339 [00:03<00:03, 60.55it/s]Loading weights:  44%|████▎     | 148/339 [00:03<00:02, 65.23it/s]Loading weights:  46%|████▌     | 155/339 [00:03<00:03, 59.82it/s]Loading weights:  48%|████▊     | 162/339 [00:03<00:03, 53.24it/s]Loading weights:  51%|█████     | 173/339 [00:03<00:02, 59.43it/s]Loading weights:  54%|█████▍    | 184/339 [00:03<00:02, 57.95it/s]Loading weights:  58%|█████▊    | 196/339 [00:04<00:02, 53.39it/s]Loading weights:  62%|██████▏   | 209/339 [00:04<00:02, 62.59it/s]Loading weights:  65%|██████▍   | 220/339 [00:04<00:01, 60.28it/s]Loading weights:  68%|██████▊   | 232/339 [00:04<00:01, 66.44it/s]Loading weights:  71%|███████   | 239/339 [00:04<00:01, 63.34it/s]Loading weights:  73%|███████▎  | 246/339 [00:04<00:01, 54.43it/s]Loading weights:  76%|███████▌  | 257/339 [00:05<00:01, 60.50it/s]Loading weights:  79%|███████▉  | 268/339 [00:05<00:01, 65.35it/s]Loading weights:  81%|████████  | 275/339 [00:05<00:01, 62.61it/s]Loading weights:  83%|████████▎ | 282/339 [00:05<00:01, 54.08it/s]Loading weights:  86%|████████▋ | 293/339 [00:05<00:00, 60.27it/s]Loading weights:  90%|████████▉ | 304/339 [00:05<00:00, 58.78it/s]Loading weights:  93%|█████████▎| 316/339 [00:06<00:00, 59.23it/s]Loading weights:  96%|█████████▋| 327/339 [00:06<00:00, 57.33it/s]Loading weights: 100%|██████████| 339/339 [00:06<00:00, 52.74it/s]
+/root/miniconda3/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 161,480,704 || all params: 7,777,097,216 || trainable%: 2.0764
+[Baseline Before Train] val_loss=1.0319, ppl=2.81
+Epoch 1/5 | Step 10/280 | train_loss=0.9229
+Epoch 1/5 | Step 20/280 | train_loss=0.8085
+Epoch 1/5 | Step 30/280 | train_loss=0.7612
+Epoch 1/5 | Step 40/280 | train_loss=0.7317
+Epoch 1/5 | Step 50/280 | train_loss=0.7021
+[Epoch 1 Eval] val_loss=0.5625, ppl=1.76
+Epoch 2/5 | Step 60/280 | train_loss=0.3557
+Epoch 2/5 | Step 70/280 | train_loss=0.3745
+Epoch 2/5 | Step 80/280 | train_loss=0.3808
+Epoch 2/5 | Step 90/280 | train_loss=0.3819
+Epoch 2/5 | Step 100/280 | train_loss=0.3810
+Epoch 2/5 | Step 110/280 | train_loss=0.3830
+[Epoch 2 Eval] val_loss=0.5425, ppl=1.72
+Epoch 3/5 | Step 120/280 | train_loss=0.1957
+Epoch 3/5 | Step 130/280 | train_loss=0.1922
+Epoch 3/5 | Step 140/280 | train_loss=0.1915
+Epoch 3/5 | Step 150/280 | train_loss=0.1912
+Epoch 3/5 | Step 160/280 | train_loss=0.1903
+Epoch 3/5 | Step 170/280 | train_loss=0.1907
+[Epoch 3 Eval] val_loss=0.6234, ppl=1.87
+Epoch 4/5 | Step 180/280 | train_loss=0.0896
+Epoch 4/5 | Step 190/280 | train_loss=0.0880
+Epoch 4/5 | Step 200/280 | train_loss=0.0880
+Epoch 4/5 | Step 210/280 | train_loss=0.0870
+Epoch 4/5 | Step 220/280 | train_loss=0.0865
+[Epoch 4 Eval] val_loss=0.7314, ppl=2.08
+Epoch 5/5 | Step 230/280 | train_loss=0.0543
+Epoch 5/5 | Step 240/280 | train_loss=0.0477
+Epoch 5/5 | Step 250/280 | train_loss=0.0468
+Epoch 5/5 | Step 260/280 | train_loss=0.0454
+Epoch 5/5 | Step 270/280 | train_loss=0.0449
+Epoch 5/5 | Step 280/280 | train_loss=0.0446
+[Epoch 5 Eval] val_loss=0.8164, ppl=2.26
+Merging LoRA weights into BF16...
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [01:55<00:00, 115.86s/it]Writing model shards: 100%|██████████| 1/1 [01:55<00:00, 115.86s/it]
+DONE! Saved to /autodl-fs/data/LLM/result/7BLora/v3/merged_bf16
