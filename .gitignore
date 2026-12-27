@@ -1,5 +1,6 @@
 # Python & Backend
 __pycache__/
+.delivery/
 *.py[cod]
 *.db
 *.sqlite

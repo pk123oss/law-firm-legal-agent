@@ -169,11 +169,12 @@ class LegalKnowledgeBase:
                 conn.commit()
         return {"doc_files": doc_files, "chunks": len(rows)}
 
-    def search(self, query: str, category: str | None = None, top_k: int = 5) -> List[Dict[str, Any]]:
+    def search(self, query: str, category: str | None = None, top_k: int = 5,
+               query_vector: List[float] | None = None) -> List[Dict[str, Any]]:
         if self.count() == 0:
             self.ingest_from_kb_dir()
 
-        q_vec = embed_text_chinese(query)
+        q_vec = query_vector if query_vector is not None else embed_text_chinese(query)
         keywords = [w for w in re.split(r"[\s，。？！、；：]+", query) if len(w) >= 2]
 
         with self._conn() as conn:

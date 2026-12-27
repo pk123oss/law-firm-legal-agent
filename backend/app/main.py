@@ -7,7 +7,7 @@ from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import KnowledgeBaseVersion, SensitiveWordRule, User
 from app.rag.vector_store import kb_instance
-from app.routers import admin, auth, client, lawyer
+from app.routers import admin, auth, client, lawyer, model
 
 
 def _seed_initial_data():
@@ -68,6 +68,7 @@ app.include_router(auth.router)
 app.include_router(client.router)
 app.include_router(lawyer.router)
 app.include_router(admin.router)
+app.include_router(model.router)
 
 
 @app.get("/api/health")

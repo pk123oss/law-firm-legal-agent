@@ -1,0 +1,209 @@
+:root {
+  --lt-navy-950: #0b1324;
+  --lt-navy-900: #111c36;
+  --lt-navy-800: #1b2a4a;
+  --lt-navy-700: #273c68;
+  --lt-gold-500: #c99b3b;
+  --lt-gold-400: #dfb65d;
+  --lt-gold-100: #fbf4e4;
+  --lt-emerald-900: #0f3325;
+  --lt-emerald-700: #165b41;
+  --lt-amber-900: #332211;
+  --lt-surface: #f3f5f9;
+  --lt-card: #ffffff;
+  --lt-border: #e4e8f0;
+  --lt-text-primary: #141c2f;
+  --lt-text-secondary: #525f7a;
+  --lt-text-muted: #8a95ab;
+  --lt-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --lt-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --lt-shadow-lg: 0 18px 46px rgba(11, 19, 36, 0.14);
+  --lt-radius: 14px;
+  --el-color-primary: #1f3c7a;
+  --el-border-radius-base: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: var(--lt-surface);
+  color: var(--lt-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 路由切换平滑过渡 */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* 卡片与面板通用动效 */
+.lt-fade-up {
+  animation: ltFadeUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ltFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lt-card {
+  background: var(--lt-card);
+  border: 1px solid var(--lt-border);
+  border-radius: var(--lt-radius);
+  box-shadow: var(--lt-shadow-sm);
+  transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.lt-card-hover:hover {
+  box-shadow: var(--lt-shadow-md);
+  transform: translateY(-2px);
+  border-color: #cfd8ea;
+}
+
+/* 顶部导航栏 */
+.lt-topbar {
+  height: 64px !important;
+  padding: 0 28px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(11, 19, 36, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+.lt-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lt-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d7ad4f 0%, #b58425 100%);
+  color: #0b1324;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(201, 155, 59, 0.35);
+}
+
+.lt-brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.lt-brand-sub {
+  font-size: 12px;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+.lt-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 13px;
+  margin-right: 10px;
+}
+
+/* 实时呼吸状态点 */
+.lt-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  animation: ltPulse 1.6s infinite;
+}
+
+.lt-pulse-dot.amber {
+  background: #f59e0b;
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+}
+
+@keyframes ltPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* 流式打字机光标 */
+.lt-cursor::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--lt-gold-500);
+  animation: ltBlink 0.9s steps(1) infinite;
+}
+
+@keyframes ltBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Element Plus 视觉微调 */
+.el-card {
+  border-radius: var(--lt-radius) !important;
+  border-color: var(--lt-border) !important;
+}
+.el-button {
+  transition: transform 0.14s ease, box-shadow 0.18s ease !important;
+}
+.el-button:active:not(:disabled) {
+  transform: scale(0.98);
+}

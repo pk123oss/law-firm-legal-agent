@@ -15,3 +15,8 @@ langchain-core>=0.3.0
 langgraph>=0.2.0
 python-docx>=1.1.2
 pymupdf>=1.24.0
+# Short CPU forward pass for the model explorer
+numpy>=1.24
+numba>=0.59
+tokenizers>=0.20
+threadpoolctl>=2.2

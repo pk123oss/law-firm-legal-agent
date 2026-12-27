@@ -31,6 +31,8 @@ def trigger_kb_ingest(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin")),
 ):
+    if db.query(KnowledgeBaseVersion).filter(KnowledgeBaseVersion.version_tag == req.version_tag).first():
+        raise HTTPException(status_code=400, detail=f"版本号 {req.version_tag} 已存在，请更换新版本号")
     stats = kb_instance.ingest_from_kb_dir()
     db.query(KnowledgeBaseVersion).update({"is_active": False})
     ver = KnowledgeBaseVersion(
@@ -97,6 +99,22 @@ def list_users(
     ]
 
 
+@router.patch("/users/{user_id}/toggle")
+def toggle_user_status(
+    user_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_roles("admin")),
+):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="用户不存在")
+    if user.id == current_user.id:
+        raise HTTPException(status_code=400, detail="不能禁用当前登录管理员账号")
+    user.is_active = not user.is_active
+    db.commit()
+    return {"id": user.id, "is_active": user.is_active}
+
+
 @router.get("/security/words")
 def list_sensitive_words(
     db: Session = Depends(get_db),
@@ -111,8 +129,24 @@ def add_sensitive_word(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles("admin")),
 ):
+    if db.query(SensitiveWordRule).filter(SensitiveWordRule.word == req.word).first():
+        raise HTTPException(status_code=400, detail="该敏感词已存在")
     rule = SensitiveWordRule(word=req.word, category=req.category, action=req.action)
     db.add(rule)
     db.commit()
     db.refresh(rule)
     return rule
+
+
+@router.delete("/security/words/{rule_id}")
+def delete_sensitive_word(
+    rule_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_roles("admin")),
+):
+    rule = db.query(SensitiveWordRule).filter(SensitiveWordRule.id == rule_id).first()
+    if not rule:
+        raise HTTPException(status_code=404, detail="规则不存在")
+    db.delete(rule)
+    db.commit()
+    return {"deleted": rule_id}
