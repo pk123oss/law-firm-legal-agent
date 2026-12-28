@@ -1,7 +1,8 @@
 # Python & Backend
 __pycache__/
-.delivery/
 *.py[cod]
+*.nbc
+*.nbi
 *.db
 *.sqlite
 backend/chroma_db/
@@ -17,6 +18,15 @@ models/
 *.safetensors
 *.bin
 *.tar.gz
+*.bundle
+
+# Personal Defense Docs, Video & Delivery Artifacts
+.delivery/
+*.pptx
+*.docx
+*.mp4
+律所法律服务系统-封面.png
+image.png
 
 # IDE & OS
 .vscode/
