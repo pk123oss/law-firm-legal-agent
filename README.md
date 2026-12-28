@@ -2,122 +2,164 @@
 
 <img src="docs/assets/cover.png" alt="律所法律服务智能体系统封面" width="100%" />
 
-# ⚖️ 律所法律服务智能体系统（Law Firm Legal Service Agent）
+<br/>
 
-**96GB 算力蒸馏微调 → 8GB 显存端侧私有化部署 ｜ RAG 法条溯源 × LangGraph 合同审查 × 三端人机协同 × 28 层 Transformer 模型透视实验室**
+# ⚖️ 律所法律服务智能体系统
+### Law Firm Legal Service Agent & 28-Layer Transformer Model Inspector
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Vue 3](https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org/)
-[![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-1C3C3C)](https://github.com/langchain-ai/langgraph)
-[![Ollama](https://img.shields.io/badge/Ollama-GGUF%20Q4__K__M-000000)](https://ollama.com/)
-[![Model](https://img.shields.io/badge/Model-law--qwen%3Av4%20(7.62B)-C99B3B)](#一-模型透视与白盒可解释性model-inspector)
+**96GB 算力蒸馏微调 → 8GB 显存端侧私有化部署 ｜ RAG 法条溯源 × LangGraph 合同审查 × 三端人机协同 × 白盒模型透视实验室**
 
-[核心亮点](#-核心工程亮点) • [模型透视](#-模型透视与白盒可解释性model-inspector) • [系统架构](#️-系统架构) • [8 模型消融实验](#-模型迭代与-8-模型全维度消融实验) • [快速启动](#-快速启动8gb-显存本地部署)
+<p>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /></a>
+  <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/Vue-3.5-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" /></a>
+  <a href="https://github.com/langchain-ai/langgraph"><img src="https://img.shields.io/badge/LangGraph-StateGraph-1B2A4A?style=for-the-badge" alt="LangGraph" /></a>
+  <a href="https://ollama.com/"><img src="https://img.shields.io/badge/Ollama-GGUF%20Q4__K__M-0B1324?style=for-the-badge" alt="Ollama" /></a>
+  <a href="docs/demo/walkthrough.mp4"><img src="https://img.shields.io/badge/🎬%20完整功能演示视频-点击观看-C99B3B?style=for-the-badge" alt="Demo Video" /></a>
+</p>
+
+<p>
+  <a href="#-核心指标一览">核心指标</a> •
+  <a href="#-模型透视实验室model-inspector">模型透视</a> •
+  <a href="#️-系统全栈架构">系统架构</a> •
+  <a href="#-8-模型全维度消融实验">8 模型消融</a> •
+  <a href="#-三端商业级工作台">三端工作台</a> •
+  <a href="#-快速启动8gb-显存本地部署">快速启动</a>
+</p>
 
 </div>
 
 ---
 
-## 🎯 项目背景与核心痛点
+## 📊 核心指标一览
 
-中小型律所日常面临大量重复性法律咨询（劳动纠纷、婚姻家事、民间借贷、房屋租赁等）与合同初审工作；受《数据安全法》《个人信息保护法》规制，**敏感案件数据严禁上云**，且中小律所本地硬件预算有限（常见仅 **8GB 显存**）。
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="25%">
+      <h3>4.36 GiB</h3>
+      <sub><b>8GB 显存流畅私有化</b><br/>7.62B 参数 Q4_K_M 量化<br/>数据 100% 不出律所</sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>0.5942 / 1.81</h3>
+      <sub><b>全场最低 Val Loss & PPL</b><br/>7B-LoRA-v4 精准收敛<br/>吞吐达 <code>83.7 tok/s</code></sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>45.1% (+78%)</h3>
+      <sub><b>法条引用召回率</b><br/>32B→7B 白盒蒸馏 v2<br/>反超未微调基座近一倍</sub>
+    </td>
+    <td align="center" width="25%">
+      <h3>28 层实算透视</h3>
+      <sub><b>GGUF 白盒可解释实验室</b><br/>3D 结构 + CPU 前向计算<br/>注意力矩阵 + 延迟回放</sub>
+    </td>
+  </tr>
+</table>
 
-本项目完整打通**“96GB 服务器微调蒸馏 → 4-bit GGUF 量化 → 8GB 端侧全本地 SSE 流式运行 → 28 层 Transformer 白盒可解释性透视”**工程闭环：
-
-- **🔒 敏感数据 100% 不出所**：Ollama 本地推理、离线中文向量库、SQLite/MySQL 业务数据全链路私有化运行。
-- **🤝 三端人机协同闭环**：`客户法律服务中心（SSE 流式）` → `LangGraph 四阶段合同初审` → `执业律师工作台（Diff 留痕定稿）` → `管理与风控后台（知识库版本 & Agent 审计抽检）`。
-- **🔬 深度模型透视（Model Inspector）**：直接解析本项目量化后的 `law-qwen:v4` GGUF 权重，提供 **3D 交互式 28 层解码器结构拆解**、**真实 CPU 28 层逐层前向实算实验**、**逐头因果注意力矩阵**、**RMSNorm 权重分布热力图**与**端到端推理延迟追踪**。
+> [!IMPORTANT]
+> **解决行业核心痛点**：中小型律所受《数据安全法》《个人信息保护法》约束严禁案件数据上云，且本地硬件通常仅 **8GB 显存**。本项目在 **96GB RTX PRO 6000 Blackwell** 服务器完成数据构建、LoRA 迭代与 32B→7B 白盒蒸馏，再量化部署至本地 Ollama，构建集**客户流式咨询、LangGraph 合同初审、律师留痕定稿、管理风控审计、28 层模型透视**于一体的全栈工程。
 
 ---
 
-## ✨ 核心工程亮点
+## 🔬 模型透视实验室（Model Inspector）
 
-| 维度 | 核心能力与技术实现 |
-| :--- | :--- |
-| **私有化模型定制** | 基于 `Qwen2.5-7B-Instruct` 经历 **4 版 LoRA / rsLoRA 迭代**与 **2 版 32B→7B 白盒蒸馏**，量化为 `4.36 GiB` `Q4_K_M` GGUF，8GB 显存流畅推理 |
-| **商业级零超时流式体验** | 咨询、合同四节点审查、12 类法律文书起草全链路 **SSE 实时流式输出**；修复 ChatML 模板与停止词后，RAG 咨询首字延迟 `< 1s`、完整作答 `~2.7s` |
-| **LangGraph 合同审查闭环** | `条款提取 → 风险识别 → 修改建议 → 初审报告` 四阶段状态图实时推送进度，同步落库至律师待办工作台并保留 Diff 与版本时间线 |
-| **28 层模型白盒透视台** | 任一工作台顶部一键进入 **模型透视**，支持 3D 解码器单层拆解、GGUF `Q4_K`/`Q6_K` 实算前向传播、逐头注意力矩阵、词表 Top-8 Softmax 温度续写与试跑延迟回放 |
+登录后点击任一工作台顶部的 **「模型透视」** 即可进入独立可视化实验室（按 `Esc` 返回原页面；咨询、试跑与文书等工作台任务仍会继续，独立的逐层实验随窗口关闭而停止）。
 
----
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧱 1. 模型结构（<code>Architecture.vue</code> &amp; <code>NetworkScene.vue</code>）</h4>
+      <ul>
+        <li><b>3D 交互视角</b>：支持拖动旋转，放大后拖动平移，直观纵览 28 层解码器与数据流。</li>
+        <li><b>单层深度拆解</b>：点选任意解码层即可展开分组查询注意力（GQA）、门控前馈网络（FFN）与两条残差路径。</li>
+        <li><b>维度与显存推演</b>：底部切换 <b>预填充（Prefill）</b> 与 <b>逐词生成（Decode）</b>，实时推演逻辑张量形状与 KV Cache 占用（按 2 字节/元素、每层各一组 K/V 计算）。</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🧪 2. 逐层实验（<code>LayerLab.vue</code> / <code>AttentionMap.vue</code> / <code>Prediction.vue</code>）</h4>
+      <ul>
+        <li><b>真权重 CPU 前向实算</b>：直接解量化 <code>law-qwen:v4</code> 的 <code>Q4_K</code> / <code>Q6_K</code> 权重跑完 28 层（<code>POST /api/model/forward</code>）。</li>
+        <li><b>Token 级与层内探测</b>：选中任意 Token 回放 28 层激活变化；点选归一化、注意力、FFN 或残差节点查看实算数据并跳转维度推演。</li>
+        <li><b>注意力矩阵与词表续写</b>：查看每头 RoPE 前 Q/K/V 均方根、真实因果下三角矩阵，以及 <code>152,064</code> 词表 Top-8 Softmax、熵、温度调节与交互式续写/撤回。</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📊 3. 权重分布（<code>Weights.vue</code>）</h4>
+      <ul>
+        <li>完整绘制 <code>law-qwen:v4</code> 全部 28 层注意力与前馈网络的两组 <b>RMSNorm 缩放权重热力图</b>（每格汇总 128 个连续通道）。</li>
+        <li>注：结构图中的数据流动画为计算过程示意，Ollama 聊天接口未提供逐层激活值或注意力矩阵。</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>⏱️ 4. 运行追踪 &amp; 🏆 5. 模型评测（<code>Runtime.vue</code> / <code>Benchmarks.vue</code>）</h4>
+      <ul>
+        <li><b>独立试跑追踪</b>：复用真实输入风控、法条检索与本地推理流程（不污染业务会话），绘制毫秒级累计字符曲线、解码速率与 Token 统计，支持拖动回放正文并一键跳转逐层实验。</li>
+        <li><b>八模型交互评测</b>：读取 <code>result/eval_8models_report.json</code>，支持按任意指标动态排序与单模型详情展开。</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
-## 🔬 模型透视与白盒可解释性（Model Inspector）
+### `law-qwen:v4` 实装规格（源自 `frontend/src/model/v4.json` GGUF 快照）
 
-登录后点击任一工作台顶部的 **「模型透视」** 即可进入独立可视化实验室（按 `Esc` 返回原页面；咨询、试跑与文书任务仍在后台保持运行，独立逐层实验随窗口关闭而停止）。
+| 基础架构 | 总参数量 | 解码层 / 隐藏维 | 注意力（GQA） | SwiGLU FFN | 词表 / 上下文 | 量化与体积 | 张量分布 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Qwen2.5 Decoder` | **`7.62B`**<br/>`7,615,616,512` | **`28`** 层<br/>`3,584` 维 | **`28Q / 4KV`**<br/>`7:1` 分组共享 | **`18,944`** 维 | `152,064` 词表<br/>`32,768` 上下文 | **`Q4_K_M`**<br/>`4.36 GiB` | `Q4_K`: 169<br/>`F32`: 141 · `Q6_K`: 29 |
 
-### `law-qwen:v4` 实装模型规格（来自 `frontend/src/model/v4.json` GGUF 快照）
-
-| 参数项 | 规格数值 | 参数项 | 规格数值 |
-| :--- | :--- | :--- | :--- |
-| **基础架构** | Qwen2.5 Decoder-Only Transformer | **量化格式 / 体积** | `Q4_K_M` · `4.36 GiB` (`4,683,080,192 B`) |
-| **总参数量** | `7,615,616,512`（7.62B） | **张量量化分布** | `Q4_K`: 169 · `F32`: 141 · `Q6_K`: 29 |
-| **解码器层数 / 隐藏维度** | `28` 层 · `3,584` 维 | **注意力机制（GQA）** | `28` Query Heads / `4` KV Heads（7:1 分组共享） |
-| **前馈网络（SwiGLU FFN）** | `18,944` 维 | **词表 / 上下文长度** | `152,064` Tokens · `32,768` Context |
-
-### 五大透视子模块
-
-1. **🧱 模型结构（`Architecture.vue` & `NetworkScene.vue`）**
-   - 支持 **3D 拖动旋转**，放大后可拖动平移；点选 28 层解码器中的任意一层进入**「单层拆解」**，直观查看分组查询注意力（GQA）、门控前馈网络（FFN）与两条残差路径。
-   - 底部支持切换 **预填充（Prefill）** 与 **逐词生成（Decode）** 模式，动态推演单条序列的逻辑张量形状与 KV Cache 显存占用（按每元素 2 字节、每层各一组 K/V 计算，不含分配开销）。
-2. **🧪 逐层实验（`LayerLab.vue` / `LayerFlow.vue` / `AttentionMap.vue` / `Prediction.vue`）**
-   - 输入短文本后，后端直接读取 `law-qwen:v4` 量化权重并在 CPU 上执行 **28 层完整前向计算**（`POST /api/model/forward`）。
-   - 支持选中任意输入 Token 回放 28 层激活变化；在「层内计算」点选归一化、注意力、门控前馈或残差节点查看实算统计，并可带入所选层、节点与序列长度跳转维度推演。
-   - 支持按查询头查看 RoPE 前 Q/K/V 均方根及**真实因果注意力下三角矩阵**（斜纹表示未来位置屏蔽），以及第 28 层末位置经最终 RMSNorm 投影至 `152,064` 词表的 **Top-8 概率、熵、温度调节与交互式续写/撤回**。
-3. **📊 权重分布（`Weights.vue`）**
-   - 展示 `law-qwen:v4` 全部 28 层注意力与前馈网络的两组 **RMSNorm 缩放权重热力图**（每格汇总 128 个连续通道）。
-   - > 注：结构图中的数据流动画为计算过程示意，Ollama 聊天接口不返回逐层激活值或注意力矩阵。
-4. **⏱️ 运行追踪（`Runtime.vue` & `StreamTimeline.vue`）**
-   - 支持在「运行追踪」中点击「运行一次」发送独立试跑问题，复用相同的风控检查、法条检索与本地推理流程（不污染正式咨询会话与业务日志）。
-   - 实时绘制首段至末段累计字符曲线、记录 Ollama 解码速率与 Token 计数（流式片段数与 Token 数分开统计），支持拖动曲线回放正文，并可一键跳转**「用问题原文做逐层实验」**进行对照分析。
-5. **🏆 模型评测（`Benchmarks.vue`）**
-   - 直接读取 `result/eval_8models_report.json`，支持按 `Val Loss`、`PPL`、`法条引用召回率`、`ROUGE-L`、`推理速度` 点击排序与单模型详情展开。
+> [!TIP]
+> **无权重离线也可完整体验**：前端内置 `frontend/src/model/v4.json` 结构快照与 `frontend/src/model/forward-example.json` 示例实算记录，即使未放置 GGUF 权重文件仍可流畅浏览 3D 结构与示例记录；本机配置 `law-qwen:v4` 权重与分词器后即可解锁实时 CPU 前向实算与逐层耗时统计。
 
 <details>
-<summary><b>📖 展开查看：如何对照一次试跑与逐层实验 & 实验计算环境说明</b></summary>
+<summary><b>📖 展开查看：如何对照一次试跑与逐层实验 &amp; 实验计算环境细节</b></summary>
 
 #### 如何对照一次试跑与逐层实验
-1. 在**「运行追踪」**中点击「运行一次」：横轴使用浏览器从发送请求起算的毫秒数，曲线记录首段至末段的累计字符数；拖动曲线或点击「回放输出」查看试跑正文。普通咨询与文书的时间轴仅记录计数与到达时间，后台首段响应与 Ollama 解码速率单独列出。
-2. 点击**「用问题原文做逐层实验」**，确认原文后点击「运行实验」：并列显示原文分词数与试跑服务上报的输入量（咨询会包含系统提示、参考法条和聊天模板；实验仅对原文做一次独立 CPU 前向计算，不读取咨询中间值，也不附加历史或检索结果）。
-3. 在**「层内计算」**选择查询头：Q、K、V 显示旋转位置编码前各头的均方根，每 7 个查询头共用一组 K、V。「查看此头的注意力」可跳转至实际因果注意力矩阵，沿行查看所选位置对已出现位置的权重分配（注意力和激活幅度用于机制观测，不能直接证明法律依据或因果关系）。
-4. 右侧始终基于第 28 层末位置输出：经最终归一化后从 `3,584` 维投影至 `152,064` 个词表分数，计算全词表 Softmax 与熵并列出 Top-8；可调节温度对照概率分布变化，并选择可单独解码的候选 Token 续写或撤回。
+1. 在**「运行追踪」**中点击「运行一次」：横轴使用浏览器从发送请求起算的毫秒数，曲线记录首段至末段的累计字符数；拖动曲线或点击「回放输出」查看当时的试跑正文。普通咨询和文书的时间轴只记录计数和到达时间，网络缓冲会影响到达间隔，后台的首段响应和 Ollama 解码速率单独列出。
+2. 点击**「用问题原文做逐层实验」**，确认原文后点击「运行实验」：同一问题并列显示原文分词数和试跑服务上报的输入量（咨询包含系统提示、参考法条和聊天模板；实验只对原文做一次独立的 CPU 前向计算，不读取咨询的中间值，也不附加历史或检索结果）。
+3. 在**「层内计算」**选择查询头：Q、K、V 显示旋转位置编码前各头的均方根，每 7 个查询头共用一组 K、V。「查看此头的注意力」跳到实际因果注意力矩阵，沿行查看所选位置对各个已出现位置的分配，斜纹表示被屏蔽的未来位置（注意力和激活幅度无法证明法律依据或解释因果关系）。
+4. 右侧始终使用第 28 层的末位置输出：最终归一化后从 `3,584` 维投影到 `152,064` 个分数，在整个词表上计算 Softmax 及熵，界面列出前 8 名；调温度可对照概率变化，选择可单独解码的候选项接到原文后重新分词并计算下一步，或撤回最近一次续写。
 
 #### 实验的计算环境与快照重建
-- 安装 `backend/requirements.txt` 依赖后，后端读取 `models/gguf/law-qwen2.5-7b-v4-q4_k_m.gguf` 与 `result/7BLora/v4/lora_adapter/tokenizer.json`；计算顺序与解量化布局参考 [llama.cpp Qwen2 实现](https://github.com/ggml-org/llama.cpp/blob/master/src/models/qwen2.cpp) 与 [GGUF 量化实现](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/quants.py)（按块展开 `Q4_K`、`Q6_K` 权重进行浮点矩阵乘法，与 Ollama 量化算子可能存在细微数值差异）。
-- 登录后可调用 `POST /api/model/forward`（限 160 字符且分词后 1–32 Token，单后端进程并发 1 个实验，按层流式推送分词、嵌入统计、层统计、各头注意力下三角矩阵与最终候选信息，不写入咨询历史）。
-- **无权重离线浏览**：页面内置 `frontend/src/model/v4.json` 结构快照与 `frontend/src/model/forward-example.json` 示例实算记录，缺少本地权重文件时仍可完整体验结构拆解与示例记录浏览。重新量化后可在项目根目录执行：
-  - `python scripts/export_model_profile.py`（重建 `v4.json`）
-  - `python scripts/export_forward_example.py`（重建 `forward-example.json`）
+- 安装 `backend/requirements.txt` 中的依赖。后端读取 `models/gguf/law-qwen2.5-7b-v4-q4_k_m.gguf` 和 `result/7BLora/v4/lora_adapter/tokenizer.json`。计算顺序和解量化布局分别参考 [llama.cpp 的 Qwen2 实现](https://github.com/ggml-org/llama.cpp/blob/master/src/models/qwen2.cpp) 和 [GGUF 量化实现](https://github.com/ggml-org/llama.cpp/blob/master/gguf-py/gguf/quants.py)。后端按块展开 `Q4_K`、`Q6_K` 权重，以浮点矩阵乘法计算，和 Ollama 的量化算子可能有数值差异。
+- 登录后可调用 `POST /api/model/forward`：限 160 个字符且分词后为 1 至 32 个 Token，每个后端进程同时只运行一个实验。首次加载分词器和编译计算函数可能较慢。接口按层发送分词、嵌入统计、层统计、各头注意力下三角矩阵和最终候选信息，不写入咨询历史；点击停止后保留上次完整结果。
+- 重新量化同一模型后，可在项目根目录运行以下命令重建前端快照：
+  ```bash
+  python scripts/export_model_profile.py     # 重建 frontend/src/model/v4.json
+  python scripts/export_forward_example.py   # 重建 frontend/src/model/forward-example.json
+  ```
 
 </details>
 
 ---
 
-## 🏗️ 系统架构
+## 🏗️ 系统全栈架构
 
 ```mermaid
 flowchart TB
-    subgraph FE["前端交互层 · Vue 3 + Element Plus（商业级 LegalTech UI + SSE 流式）"]
-        C["客户法律服务中心<br/>多轮 RAG 咨询 / 拖拽合同初审 / 12类文书起草"]
-        L["执业律师工作台<br/>待办复核 / Diff 版本留痕 / 法规精准检索"]
-        A["管理与风控后台<br/>知识库版本入库 / Agent 审计抽检 / 敏感词风控"]
-        MI["模型透视实验室（Model Inspector）<br/>3D 28层结构 / 逐层实算 / 注意力热力图 / 运行追踪"]
+    classDef navy fill:#13203d,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc
+    classDef gold fill:#2d2210,stroke:#dfb65d,stroke-width:1.5px,color:#fef3c7
+    classDef emerald fill:#0f2e22,stroke:#34d399,stroke-width:1.5px,color:#ecfdf5
+    classDef slate fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#e2e8f0
+
+    subgraph FE["前端交互层 · Vue 3 + Element Plus（商业级 LegalTech UI + SSE 实时流式）"]
+        C["💬 客户法律服务中心<br/>多轮 RAG 咨询 / 拖拽合同初审 / 12类文书起草"]:::navy
+        L["⚖️ 执业律师工作台<br/>待办复核 / Diff 版本留痕 / 法规精准检索"]:::emerald
+        A["🛡️ 管理与风控后台<br/>知识库版本入库 / Agent 审计抽检 / 敏感词风控"]:::gold
+        MI["🔬 模型透视实验室（Model Inspector）<br/>3D 28层结构 / 逐层实算 / 注意力热力图 / 运行追踪"]:::navy
     end
 
-    subgraph BE["后端服务层 · FastAPI + SQLAlchemy + JWT RBAC"]
-        API["RESTful & SSE 流式网关（端口 8010）"]
-        LG["LangGraph 合同审查状态图<br/>条款提取 → 风险识别 → 修改建议 → 初审报告"]
-        RAG["本地法律 RAG 引擎<br/>按【第X条】结构化切分 + 向量/关键词混合检索"]
-        FP["GGUF 白盒前向计算引擎<br/>Q4_K / Q6_K 解量化 + 28层实算流式推送"]
+    subgraph BE["后端服务层 · FastAPI + SQLAlchemy + JWT RBAC（端口 8010）"]
+        API["RESTful & SSE 零超时流式网关"]:::slate
+        LG["LangGraph 合同审查状态图<br/>条款提取 → 风险识别 → 修改建议 → 初审报告"]:::emerald
+        RAG["本地法律 RAG 引擎<br/>按【第X条】结构化切分 + 向量/关键词混合检索"]:::navy
+        FP["GGUF 白盒前向计算引擎<br/>Q4_K / Q6_K 解量化 + 28层实算流式推送"]:::gold
     end
 
-    subgraph AI["AI 模型与数据层 · 100% 本地私有化（8GB 显存流畅运行）"]
-        M["专有法律模型（4.36 GiB GGUF Q4_K_M）<br/>Ollama: law-qwen:v4 / law-qwen:distill-v2"]
-        KB["本地知识库（data/knowledge_base）<br/>法条原文 / 风险规则JSON / 12类文书与材料清单 / 典型案例"]
+    subgraph AI["AI 模型与知识库层 · 100% 本地私有化（8GB 显存流畅运行）"]
+        M["专有法律模型（4.36 GiB GGUF Q4_K_M）<br/>Ollama: law-qwen:v4 / law-qwen:distill-v2"]:::gold
+        KB["本地知识库（data/knowledge_base）<br/>法条原文 / 风险规则JSON / 12类文书与材料清单 / 典型案例"]:::slate
     end
 
-    C & L & A --> API
-    MI --> API
+    C & L & A & MI --> API
     API --> LG & RAG & FP
     LG & RAG --> M & KB
     FP --> M
@@ -125,25 +167,27 @@ flowchart TB
 
 ---
 
-## 🔬 模型迭代与 8 模型全维度消融实验
+## 📈 8 模型全维度消融实验
 
-在 **96GB NVIDIA RTX PRO 6000 Blackwell** 服务器上构建 **1,008 条**多领域法律微调数据集（覆盖 12 类民商事领域），完成 **4 版 LoRA / rsLoRA 调优**与 **2 版 32B→7B 白盒知识蒸馏**，并在 101 条留出验证集上完成 8 模型全维度评测：
+在 **96GB NVIDIA RTX PRO 6000 Blackwell** 服务器上构建 **1,008 条**多领域法律微调数据集（覆盖 12 类民商事领域），完成 **4 版 LoRA / rsLoRA 调优**与 **2 版 32B→7B 白盒知识蒸馏**，并在 101 条留出验证集上完成全维度横向评测：
+
+<div align="center">
+  <img src="docs/assets/ablation-chart.svg" alt="8 模型消融评测可视化对比图" width="100%" />
+</div>
+
+### 模型迭代关键工程决策
+
+| 演进阶段 | 核心调优策略 | 验证集发现与结论 |
+| :--- | :--- | :--- |
+| **LoRA v1 → v2** | 秩容量 `r=16 → 32` + 学习率微调 | `Val Loss` 由 `0.6341` 降至 `0.6279`，法条召回提升至 `40.7%` |
+| **LoRA v3** | 引入 `rsLoRA (r=64, α=128)`，训练拉长至 `5 Epochs` | 第 2 轮即达最优拐点（`0.5425`），第 3–5 轮明显过拟合，最终反弹至 `0.8811` |
+| **★ LoRA v4（主模型）** | 精准收敛至 **`2 Epochs`** + 强正则化（`dropout=0.15, wd=0.08, lr=5e-5`） | 取得全场最低 **`Val Loss = 0.5942`**（`PPL = 1.81`）与最高吞吐 **`83.7 tok/s`** |
+| **★ Distill v2（白盒蒸馏）** | 同源词表 `Qwen2.5-32B`（NF4）教师 Logits KL 散度 + `rsLoRA r=64, α=0.35` | 取得全场最高**法条引用召回率 `45.1%`**，反超未微调 32B/7B 基座近一倍 |
 
 <details>
-<summary><b>🖥️ 查看 96GB RTX PRO 6000 Blackwell 服务器训练现场监控截图</b></summary>
+<summary><b>📋 展开查看：8 模型完整评测数据表 &amp; 96GB 服务器训练监控截图</b></summary>
 
 <br/>
-<img src="docs/assets/training-gpu.png" alt="RTX PRO 6000 Blackwell 96GB 训练监控" width="85%" />
-
-</details>
-
-### 迭代演进思路
-1. **LoRA v1 → v2**：扩大秩容量（`r=16 → 32`）并调整学习率，`Val Loss` 从 `0.6341` 降至 `0.6279`。
-2. **LoRA v3（定位过拟合拐点）**：引入 `rsLoRA (r=64, alpha=128)` 并将训练轮次拉长至 5 轮，第 2 轮即达 `0.5425`，但第 3–5 轮出现明显过拟合（最终 `Val Loss` 反弹至 `0.8811`）。
-3. **LoRA v4（生产推荐主模型）**：结合 v3 规律精准收敛至 **2 Epochs** 并加强正则化（`dropout=0.15, weight_decay=0.08, lr=5e-5`），取得全场最低 `Val Loss = 0.5942`（`PPL = 1.81`）与最高吞吐 `83.7 tok/s`。
-4. **32B → 7B 白盒蒸馏 v1 → v2**：利用同源词表 `Qwen2.5-32B-Instruct`（4-bit NF4）作为教师模型计算 Logits KL 散度；v2 结合 `rsLoRA r=64` 与 `α=0.35`，取得全场最高**法条引用召回率 `45.1%`**（反超未微调 32B 与 7B 基座近一倍）。
-
-### 8 模型对比评测结果（101 条留出验证集）
 
 | 模型名称 | `Val Loss` ↓ | `PPL` ↓ | `法条引用召回 (%)` ↑ | `ROUGE-L F1 (%)` ↑ | `推理速度 (tok/s)` ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -156,7 +200,52 @@ flowchart TB
 | `Distill-v1` (`r=16, α=0.5, 2ep`) | `0.8595` | `2.36` | `13.9%` | `41.0%` | `82.6` |
 | **`Distill-v2` (`rsLoRA r=64, α=0.35, 3ep`)** | **`0.5949`** | **`1.81`** | **`45.1%`** | `56.1%` | `83.2` |
 
-> 详见完整评测报告：[result/8模型全维度评测报告.md](result/8模型全维度评测报告.md)
+> 完整评测分析见：[result/8模型全维度评测报告.md](result/8模型全维度评测报告.md)
+
+<br/>
+<div align="center">
+  <img src="docs/assets/training-gpu.png" alt="RTX PRO 6000 Blackwell 96GB 训练现场监控" width="85%" />
+  <br/>
+  <sub>96GB NVIDIA RTX PRO 6000 Blackwell 服务器满载训练与蒸馏现场监控</sub>
+</div>
+
+</details>
+
+---
+
+## 💻 三端商业级工作台
+
+<table width="100%">
+  <tr>
+    <td width="33%" valign="top">
+      <h4>💬 客户法律服务中心</h4>
+      <ul>
+        <li>多轮对话式 RAG 咨询（首字 <code>&lt;1s</code>，右侧实时匹配法条原文与类案）</li>
+        <li>拖拽上传 <code>.docx/.pdf/.txt</code>，LangGraph 四阶段实时推送审查进度</li>
+        <li>12 类法律文书逐字流式起草，自动附带证据清单与 <code>.md</code> 导出</li>
+        <li>个人中心支持恢复历史会话、查阅律师终稿与复核意见</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h4>⚖️ 执业律师工作台</h4>
+      <ul>
+        <li>KPI 看板实时统计咨询量、待复核与已归档合同</li>
+        <li>按状态筛选待办队列，支持合同原文、AI 风险清单与终稿分标签核验</li>
+        <li>提交定稿自动生成 <b>AI 初稿 vs 律师终稿 Diff</b> 与完整版本时间线</li>
+        <li>内置本地法规与类案精准检索工具</li>
+      </ul>
+    </td>
+    <td width="33%" valign="top">
+      <h4>🛡️ 系统管理与风控台</h4>
+      <ul>
+        <li>知识库一键重新切片向量化入库与版本号切换</li>
+        <li>全链路 Agent 工作流执行日志监控与人工合规抽检（合规/标记）</li>
+        <li>三端账号 RBAC 权限管理与启停控制</li>
+        <li>执业合规敏感词动态拦截/告警规则配置</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -168,7 +257,7 @@ flowchart TB
 │   │   ├── agents/           # LangGraph 四阶段合同审查状态图
 │   │   ├── rag/              # 本地法律知识库向量化与结构化法条检索
 │   │   ├── routers/          # 客户 / 律师 / 管理后台 / 模型透视 API（含 SSE 流式）
-│   │   └── services/         # Ollama 流式客户端 + GGUF Q4_K/Q6_K 实算前向引擎
+│   │   └── services/         # Ollama 零超时流式客户端 + GGUF Q4_K/Q6_K 白盒前向引擎
 │   └── tests/                # 后端单元测试（前向计算与模型透视接口校验）
 ├── frontend/
 │   └── src/
@@ -179,8 +268,10 @@ flowchart TB
 │   ├── sft/                  # 1,008 条多领域微调与评测数据集（含 by_task 拆分）
 │   └── knowledge_base/       # 本地法律知识库（法条原文 / 风险规则JSON / 12类文书与材料清单 / 典型案例）
 ├── scripts/                  # 数据蒸馏、LoRA 微调、32B→7B 白盒蒸馏、8模型评测与快照导出脚本
-├── result/                   # 消融实验日志（v1~v4）与 8 模型全维度评测报告
-├── docs/assets/              # 展示封面与服务器训练监控素材
+├── result/                   # 消融实验日志（v1~v4）、v4 分词器配置与 8 模型全维度评测报告
+├── docs/
+│   ├── assets/               # 封面视觉图、8 模型消融对比矢量图、96GB 训练监控截图
+│   └── demo/                 # 完整系统功能演示视频（walkthrough.mp4）
 └── logs/server/              # 服务器训练、编译与量化完整日志镜像
 ```
 
@@ -202,7 +293,7 @@ cd backend
 pip install -r requirements.txt
 uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload
 ```
-运行后端测试：
+运行后端单元测试：
 ```bash
 cd backend
 python -m unittest discover -s tests -v
@@ -214,10 +305,17 @@ cd frontend
 npm install
 npm run dev
 ```
-访问 `http://localhost:5173`，使用预设演示账号一键体验三端协同与「模型透视」：
 
-| 角色工作台 | 演示账号 | 演示密码 | 核心功能 |
-| :--- | :--- | :--- | :--- |
-| **客户法律服务中心** | `client_demo` | `client123` | 多轮 RAG 法律咨询、拖拽合同初审、12 类文书流式起草、查看律师终稿 |
-| **执业律师工作台** | `L001` | `lawyer123` | 合同待办复核、Diff 版本对比留痕、法条与类案精准检索 |
-| **系统管理与风控台** | `admin` | `admin123` | 知识库向量化版本迭代、Agent 执行审计抽检、权限与敏感词合规 |
+访问 `http://localhost:5173`（Windows 用户也可直接运行根目录 `启动律所智能体系统.bat` 一键启动），使用内置演示账号一键体验三端协同与 **「模型透视」**：
+
+| 角色工作台 | 演示账号 | 演示密码 | 核心体验路径 |
+| :--- | :---: | :---: | :--- |
+| **客户法律服务中心** | `client_demo` | `client123` | RAG 流式咨询 → 拖拽合同初审 → 12 类文书起草 → 顶部「模型透视」 |
+| **执业律师工作台** | `L001` | `lawyer123` | 合同待办复核 → 编辑终稿 → Diff 留痕对比 → 法规精准检索 |
+| **系统管理与风控台** | `admin` | `admin123` | 知识库向量化版本 → Agent 审计抽检 → 用户与敏感词风控 |
+
+---
+
+<div align="center">
+  <sub>Built with ❤️ for Privacy-First Legal AI · Powered by Qwen2.5-7B-v4 · FastAPI · LangGraph · Vue 3 · Ollama</sub>
+</div>
